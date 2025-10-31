@@ -1,0 +1,25 @@
+{
+  "name": "adhered-shop",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "14.2.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "openai": "^4.55.0"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3",
+    "@types/react": "18.3.3",
+    "@types/node": "20.14.12"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}
+
