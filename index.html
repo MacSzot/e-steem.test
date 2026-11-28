@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MeRoar™ Dry Run</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <video id="mirror" autoplay muted playsinline hidden></video>
+  <div id="scrim" hidden></div>
+  <header><span>MeRoar™</span><span id="progress"></span><button id="exit" hidden>End session</button></header>
+  <section id="home">
+    <label for="day">Choose a session</label>
+    <select id="day">
+      <option value="1">Day 1</option><option value="2">Day 2</option>
+      <option value="3">Day 3</option><option value="4">Day 4</option>
+      <option value="5">Day 5</option>
+    </select>
+    <button id="start">Start</button>
+  </section>
+  <div id="statement" aria-live="polite"></div>
+  <section id="prompt" hidden>
+    <p id="question"></p>
+    <p id="status" role="status"></p>
+    <div id="actions"></div>
+  </section>
+</main>
+<script type="module" src="session.js"></script>
+</body>
+</html>

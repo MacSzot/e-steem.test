@@ -1,0 +1,29 @@
+* { box-sizing: border-box }
+body { margin: 0; color: #f5f4ef; background: #151614; font: 16px/1.45 system-ui, sans-serif }
+main { position: relative; min-height: 100svh; isolation: isolate }
+[hidden] { display: none !important }
+#mirror, #scrim { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1 }
+#mirror { object-fit: cover; transform: scaleX(-1) }
+#scrim { background: rgba(12, 13, 12, .50) }
+header { position: absolute; inset: 0 0 auto; display: flex; align-items: center; gap: 1rem; padding: max(1rem, env(safe-area-inset-top)) 1rem 0 }
+header button { margin-left: auto }
+#progress { color: #d6d7d0; font-size: .875rem }
+#home, #statement, #prompt { position: absolute; left: 50%; width: min(88%, 34rem); text-align: center; transform: translate(-50%, -50%) }
+#home, #statement { top: 46% }
+#home { display: grid; gap: 1rem; max-width: 18rem }
+#statement { font-size: clamp(1.5rem, 5vw, 2.5rem); line-height: 1.25; overflow-wrap: anywhere; max-height: 37svh; overflow-y: auto; text-wrap: pretty }
+#statement.fade { animation: fade var(--duration) linear both }
+#statement.speak { animation: fade var(--duration) linear both, pulse 1.9s ease-in-out infinite }
+#statement.approved { color: #bce7bd; animation: reveal .22s ease-out both }
+#prompt { bottom: max(1rem, env(safe-area-inset-bottom)); transform: translateX(-50%); min-height: 18svh }
+#question { font-size: .95rem }
+#status { min-height: 1.5em; font-size: .875rem }
+#actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem }
+button, select, input { font: inherit; color: inherit; background: #272a25; border: 1px solid #7a8075; padding: .55rem .85rem; border-radius: .65rem }
+button { cursor: pointer }
+@keyframes fade { 0%,100% { opacity: 0 } 3%,97% { opacity: 1 } }
+@keyframes pulse { 50% { scale: 1.045 } }
+@keyframes reveal { from { opacity: 0 } to { opacity: 1 } }
+@media (prefers-reduced-motion: reduce) { #statement.fade,#statement.speak,#statement.approved { animation: none } }
+
+#statement.heard { color: #bce7bd }
